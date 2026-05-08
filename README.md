@@ -1,6 +1,3 @@
-# webpack-jest
+# jest-test
 
-A template for js projects, with the following dependencies set up:
-- Webpack
-- Jest
-- Babel
+An odin project task used to study TDD.
