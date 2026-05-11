@@ -1,4 +1,10 @@
-import { capitalise, reversedString, calculator } from "./index.js";
+import {
+  capitalise,
+  reversedString,
+  calculator,
+  ceaserCipher,
+  analyseArray,
+} from "./index.js";
 
 //capitalise tests
 test("1A: string returned", () => {
@@ -89,4 +95,45 @@ test("6C: error if param not number", () => {
 
 test("6D: works with decimals", () => {
   expect(calculator.multiply(3.2, 3)).toBeCloseTo(9.6);
+});
+
+test("7A: ceaser returns shifted string", () => {
+  expect(ceaserCipher("helloworld", 3)).toBe("khoorzruog");
+});
+
+test("7B: ceaser retains original lettercase", () => {
+  expect(ceaserCipher("HeLLo World", 3)).toBe("KhOOr Zruog");
+});
+
+test("7C: ceaser retains original punctuation", () => {
+  expect(ceaserCipher("HeLLo, World!", 3)).toBe("KhOOr, Zruog!");
+});
+
+test("7D: ceaser wraps alphabet", () => {
+  expect(ceaserCipher("xyz", 3)).toBe("abc");
+});
+
+test("7E: error if first param not string", () => {
+  expect(() => ceaserCipher(4, 3)).toThrow(Error);
+});
+
+test("7E: error if second param not number", () => {
+  expect(() => ceaserCipher("hello", "world")).toThrow(Error);
+});
+
+test("8A: returns an object", () => {
+  expect(typeof analyseArray([1, 2, 3])).toBe("object");
+});
+
+test("8B: throws error if param not array", () => {
+  expect(() => analyseArray("dog")).toThrow(Error);
+});
+
+test("8C: all function result", () => {
+  expect(analyseArray([1, 8, 3, 4, 2, 6])).toStrictEqual({
+    average: 4,
+    min: 1,
+    max: 8,
+    length: 6,
+  });
 });
