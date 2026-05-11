@@ -1,5 +1,13 @@
-import { sum } from "./index.js";
+import { capitalise } from "./index.js";
 
-test("adds 1 + 2 to equal 3", () => {
-  expect(sum(1, 2)).toBe(3);
+test("1A: string returned", () => {
+  expect(typeof capitalise("test")).toBe("string");
+});
+
+test("1B: error if param not string", () => {
+  expect(() => capitalise(4)).toThrow(Error);
+});
+
+test("1C: first letter capitalised", () => {
+  expect(capitalise("sausage")).toBe("Sausage");
 });
