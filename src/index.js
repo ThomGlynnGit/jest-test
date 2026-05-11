@@ -13,3 +13,42 @@ export function reversedString(text) {
     throw new Error("Parameter is not a string");
   }
 }
+
+function addFunc(a, b) {
+  if (typeof a === "number" && typeof b === "number") {
+    return a + b;
+  } else {
+    throw new Error("Parameter is not a number");
+  }
+}
+
+function subtractFunc(a, b) {
+  if (typeof a === "number" && typeof b === "number") {
+    return a - b;
+  } else {
+    throw new Error("Parameter is not a number");
+  }
+}
+
+function divideFunc(a, b) {
+  if (typeof a === "number" && typeof b === "number") {
+    return a / b;
+  } else {
+    throw new Error("Parameter is not a number");
+  }
+}
+
+function multiplyFunc(a, b) {
+  if (typeof a === "number" && typeof b === "number") {
+    return a * b;
+  } else {
+    throw new Error("Parameter is not a number");
+  }
+}
+
+export const calculator = {
+  add: addFunc,
+  subtract: subtractFunc,
+  divide: divideFunc,
+  multiply: multiplyFunc,
+};
