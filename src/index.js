@@ -5,3 +5,11 @@ export function capitalise(text) {
     throw new Error("Parameter is not a string");
   }
 }
+
+export function reversedString(text) {
+  if (typeof text === "string") {
+    return text.split("").reverse().join("");
+  } else {
+    throw new Error("Parameter is not a string");
+  }
+}
